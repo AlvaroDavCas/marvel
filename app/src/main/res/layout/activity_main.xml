@@ -7,18 +7,12 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/superhero_list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:listitem="@layout/view_superhero_item"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
-    <!--    Listado-->
-    <include
-        android:id="@+id/superHero_layout"
-        layout="@layout/view_superhero_item" />
-
-    <!--    Loading -->
-
-
-    <!--    Vista de Error-->
-    <include
-        android:id="@+id/layout_error"
-        layout="@layout/view_error" />
 
 </FrameLayout>

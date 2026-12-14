@@ -66,45 +66,34 @@ class MainActivity : AppCompatActivity() {
 
     private fun bind(uiState: SuperHeroListViewModel.UiState) {
 
-        /**
-         * Comprobamos los estados de las vistas
-         */
+        renderLoading(uiState.isLoading)
 
-        if (uiState.isLoading) {
-            //show loading
-        } else {
-            //hide loading
-        }
-
-        if (uiState.hasError) {
-            //show error view
-        } else {
-            //hide error view
-        }
+        renderError(uiState.hasError)
 
         uiState.superHeroes?.let { superHeroes ->
             if (superHeroes.isEmpty()) {
-                //muestro pantalla de listado vacio
+                renderEmptySuperHeroList()
             } else {
-                renderUi(superHeroes.first())
+                renderSuperHeroList(superHeroes)
             }
         }
 
     }
 
-    private fun renderUi(superHero: SuperHero) {
+    private fun renderLoading(isLoading: Boolean) {
 
-        val superHeroLayout = findViewById<ConstraintLayout>(R.id.superHero_layout)
+    }
 
-        val labelNameSuperHero =
-            superHeroLayout
-                .findViewById<TextView>(R.id.superhero_name)
-        labelNameSuperHero.text = superHero.name
+    private fun renderError(hasError: Boolean){
 
-        val labelSlugSuperHero =
-            superHeroLayout
-                .findViewById<TextView>(R.id.superhero_slug)
-        labelSlugSuperHero.text = superHero.slug
+    }
+
+    private fun renderEmptySuperHeroList(){
+
+    }
+
+    private fun renderSuperHeroList(superHero: List<SuperHero>) {
+
     }
 
 
