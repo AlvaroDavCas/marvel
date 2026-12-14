@@ -42,6 +42,7 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.kotlinSerializacion)
     implementation(libs.testImplementation)
+    implementation(libs.coil)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
