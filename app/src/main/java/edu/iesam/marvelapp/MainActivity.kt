@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import edu.iesam.marvelapp.core.cache.AppCacheTTL
 import edu.iesam.marvelapp.core.serialization.GsonJsonSerializer
+import edu.iesam.marvelapp.core.serialization.KotlinJsonSerializer
 import edu.iesam.marvelapp.core.time.LocalAppTime
 import edu.iesam.marvelapp.features.superheroes.data.SuperHeroDataRepository
 import edu.iesam.marvelapp.features.superheroes.data.local.xml.SuperHeroXmlLocalDataSource
@@ -28,14 +29,13 @@ class MainActivity : AppCompatActivity() {
                 SuperHeroDataRepository(
                     SuperHeroXmlLocalDataSource(
                         this,
-                        GsonJsonSerializer.create(),
+                        KotlinJsonSerializer.create(),
                         AppCacheTTL(this, LocalAppTime())
                     )
                 )
             )
         )
     }
-
 
     private val adapterSuperHero = SuperHeroAdapter()
     private lateinit var rvSuperHeroes : RecyclerView
@@ -45,16 +45,10 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets }
         Log.d("MainActivity","OnCreate")
         initView()
         initObserver()
         viewModel.loadSuperHeroes()
-
-
     }
 
 
@@ -88,18 +82,6 @@ class MainActivity : AppCompatActivity() {
 
 
     }
-
-
-
-    /* private fun renderUi(superHero: SuperHero) {
-
-         val labelNameSuperHero =
-             findViewById<ConstraintLayout>(R.id.superhero_layout).findViewById<TextView>(R.id.superhero_name)
-         labelNameSuperHero.text = superHero.name
-         val labelSlugSuperHero =
-             findViewById<ConstraintLayout>(R.id.superhero_layout).findViewById<TextView>(R.id.superhero_slug)
-         labelSlugSuperHero.text = superHero.slug
-     }*/
 
     private fun renderLoading(isLoading: Boolean){}
     private fun renderError(hasError: Boolean){}
