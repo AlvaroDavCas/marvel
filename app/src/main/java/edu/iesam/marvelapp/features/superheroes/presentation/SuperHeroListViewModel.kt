@@ -20,19 +20,14 @@ class SuperHeroListViewModel(private val getSuperHeroUseCase: GetSuperHeroUseCas
 
     fun loadSuperHeroes() {
 
-        Log.d("@dev-thread", "Main:1")
         viewModelScope.launch {
-            delay(2000.milliseconds)
             //1. Mostramos el loading
             _uiState.value = UiState(isLoading = true)
 
             //2.Mostramos datos
             _uiState.value = UiState(superHeroes = getSuperHeroUseCase.invoke())
 
-            Log.d("@dev-thread", "Thread:2")
         }
-
-        Log.d("@dev-thread", "Main:2")
 
     }
 

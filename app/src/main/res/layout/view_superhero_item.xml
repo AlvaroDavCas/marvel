@@ -33,4 +33,15 @@
         app:layout_constraintTop_toTopOf="@id/superhero_image"
         tools:text="Wonder Woman" />
 
+    <TextView
+        android:id="@+id/superhero_occupation"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:lines="2"
+        android:ellipsize="end"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/superhero_name"
+        app:layout_constraintTop_toBottomOf="@id/superhero_slug"
+        tools:text="super-occupation" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
