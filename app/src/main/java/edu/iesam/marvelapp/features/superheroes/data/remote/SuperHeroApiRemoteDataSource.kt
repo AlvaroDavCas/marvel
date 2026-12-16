@@ -7,11 +7,14 @@ class SuperHeroApiRemoteDataSource(
     private val superHeroApiService: SuperHeroApiService = ApiClient.create(SuperHeroApiService::class.java)
 ) {
 
+    suspend fun getSuperHeroes(): Result<List<SuperHero>> {
 
-    suspend fun getSuperHeroes(): List<SuperHero> {
-        return superHeroApiService.getSuperHeroes().map {
-            it.toDomain()
+        return ApiClient.safeApiCall {
+            superHeroApiService.getSuperHeroes().map {
+                it.toDomain()
+            }
         }
+
     }
 
 }

@@ -1,5 +1,6 @@
 package edu.iesam.marvelapp.features.superheroes.data
 
+import edu.iesam.marvelapp.core.domain.ErrorApp
 import edu.iesam.marvelapp.features.superheroes.data.local.xml.SuperHeroXmlLocalDataSource
 import edu.iesam.marvelapp.features.superheroes.data.remote.SuperHeroApiRemoteDataSource
 import edu.iesam.marvelapp.features.superheroes.domain.SuperHero
@@ -15,8 +16,13 @@ class SuperHeroDataRepository(
 ) :
     SuperHeroRepository {
 
-    override suspend fun getAll(): List<SuperHero> {
-        return apiRemoteDataSource.getSuperHeroes()
+    override suspend fun getAll(): Result<List<SuperHero>> {
+        val resultSuperHero = apiRemoteDataSource.getSuperHeroes()
+
+        return apiRemoteDataSource.getSuperHeroes().fold(
+            onSuccess = { Result.success(it) },
+            onFailure = { Result.failure(ErrorApp.RemoteData) }
+        )
     }
 
 

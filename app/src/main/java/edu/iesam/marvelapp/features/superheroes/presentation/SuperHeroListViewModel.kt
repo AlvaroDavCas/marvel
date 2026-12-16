@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import edu.iesam.marvelapp.core.domain.ErrorApp
 import edu.iesam.marvelapp.features.superheroes.domain.GetSuperHeroUseCase
 import edu.iesam.marvelapp.features.superheroes.domain.SuperHero
 import kotlinx.coroutines.delay
@@ -25,7 +26,14 @@ class SuperHeroListViewModel(private val getSuperHeroUseCase: GetSuperHeroUseCas
             _uiState.value = UiState(isLoading = true)
 
             //2.Mostramos datos
-            _uiState.value = UiState(superHeroes = getSuperHeroUseCase.invoke())
+
+            val resultSuperHeroes = getSuperHeroUseCase.invoke()
+            _uiState.value = UiState(
+                isLoading = true,
+                superHeroes = resultSuperHeroes.getOrNull(),
+                error = resultSuperHeroes.exceptionOrNull() as ErrorApp?,
+                superHero = null
+            )
 
         }
 
@@ -33,7 +41,7 @@ class SuperHeroListViewModel(private val getSuperHeroUseCase: GetSuperHeroUseCas
 
     data class UiState(
         val isLoading: Boolean = false,
-        val hasError: Boolean = false,
+        val error: ErrorApp? = null,
         val superHeroes: List<SuperHero>? = null,
         val superHero: SuperHero? = null
     )
