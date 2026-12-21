@@ -9,6 +9,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import dagger.hilt.android.AndroidEntryPoint
 import edu.iesam.marvelapp.core.cache.AppCacheTTL
 import edu.iesam.marvelapp.core.domain.ErrorApp
 import edu.iesam.marvelapp.core.serialization.GsonJsonSerializer
@@ -21,24 +22,14 @@ import edu.iesam.marvelapp.features.superheroes.domain.GetSuperHeroUseCase
 import edu.iesam.marvelapp.features.superheroes.domain.SuperHero
 import edu.iesam.marvelapp.features.superheroes.presentation.SuperHeroListViewModel
 import edu.iesam.marvelapp.features.superheroes.presentation.adapter.SuperHeroAdapter
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
-
-    private val viewModel: SuperHeroListViewModel  by viewModels {
-        SuperHeroListViewModel.factory(
-            GetSuperHeroUseCase(
-                SuperHeroDataRepository(
-                    SuperHeroXmlLocalDataSource(
-                        this,
-                        KotlinJsonSerializer.create(),
-                        AppCacheTTL(this, LocalAppTime())
-                    ),
-                    SuperHeroApiRemoteDataSource()
-                )
-            )
-        )
-    }
+    @Inject
+    lateinit var superHeroApiRemoteDataSource: SuperHeroApiRemoteDataSource
+    private val viewModel: SuperHeroListViewModel by viewModels()
 
     private val adapterSuperHero = SuperHeroAdapter()
     private lateinit var rvSuperHeroes : RecyclerView
@@ -98,19 +89,7 @@ class MainActivity : AppCompatActivity() {
                 ErrorApp.Unknown -> TODO()
             }
         }
-//
-//        //Crear un fichero SharedPreferences para verlo
-//
-//        val xml = SuperHeroXmlLocalDataSource(this)
-//        xml.save(mutableListOf(
-//            SuperHero("1", "Superman","super-man", "https://man"),
-//            SuperHero("2", "Batman","bat-man", "https://bat" ),
-//            SuperHero("3","Super Dog", "super-dog","https://dog")))
-//
-//        val superHero = xml.findById("2")
-//            Log.d(MainActivity::class.java.simpleName, superHero.toString())
-//
-//
+
     }
     fun renderEmptySuperHeroList() {}
     private fun renderSuperHeroList(superHero : List <SuperHero>){

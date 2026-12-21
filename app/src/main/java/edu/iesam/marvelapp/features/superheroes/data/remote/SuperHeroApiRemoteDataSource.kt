@@ -2,10 +2,9 @@ package edu.iesam.marvelapp.features.superheroes.data.remote
 
 import edu.iesam.marvelapp.core.remote.api.ApiClient
 import edu.iesam.marvelapp.features.superheroes.domain.SuperHero
+import javax.inject.Inject
 
-class SuperHeroApiRemoteDataSource(
-    private val superHeroApiService: SuperHeroApiService = ApiClient.create(SuperHeroApiService::class.java)
-) {
+class SuperHeroApiRemoteDataSource @Inject constructor(val superHeroApiService: SuperHeroApiService) {
 
     suspend fun getSuperHeroes(): Result<List<SuperHero>> {
 

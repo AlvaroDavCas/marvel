@@ -6,4 +6,5 @@ interface SuperHeroApiService {
 
     @GET("all.json")
     suspend fun getSuperHeroes(): List<SuperHeroApiModel>
+
 }
