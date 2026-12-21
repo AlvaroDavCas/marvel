@@ -24,6 +24,4 @@ class SuperHeroDataRepository(
             onFailure = { Result.failure(ErrorApp.RemoteData) }
         )
     }
-
-
 }

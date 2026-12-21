@@ -98,6 +98,19 @@ class MainActivity : AppCompatActivity() {
                 ErrorApp.Unknown -> TODO()
             }
         }
+//
+//        //Crear un fichero SharedPreferences para verlo
+//
+//        val xml = SuperHeroXmlLocalDataSource(this)
+//        xml.save(mutableListOf(
+//            SuperHero("1", "Superman","super-man", "https://man"),
+//            SuperHero("2", "Batman","bat-man", "https://bat" ),
+//            SuperHero("3","Super Dog", "super-dog","https://dog")))
+//
+//        val superHero = xml.findById("2")
+//            Log.d(MainActivity::class.java.simpleName, superHero.toString())
+//
+//
     }
     fun renderEmptySuperHeroList() {}
     private fun renderSuperHeroList(superHero : List <SuperHero>){
